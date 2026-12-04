@@ -72,6 +72,7 @@ function Login(): JSX.Element {
                   type="email"
                   name="email"
                   placeholder="Email"
+                  data-testid="loginElement"
                   value={formData.email}
                   onChange={handleChange}
                   required
@@ -85,6 +86,7 @@ function Login(): JSX.Element {
                   type="password"
                   name="password"
                   placeholder="Password"
+                  data-testid="passwordElement"
                   value={formData.password}
                   onChange={handleChange}
                   required

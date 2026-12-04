@@ -1,6 +1,14 @@
 import { createMemoryHistory, MemoryHistory } from 'history';
 import { unstable_HistoryRouter as HistoryRouter } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
+import { configureMockStore, MockStore } from '@jedmao/redux-mock-store';
+import MockAdapter from 'axios-mock-adapter';
+import { createAPI } from '../services/api';
+import { Provider } from 'react-redux';
+import thunk from 'redux-thunk';
+import { RootState } from '../store';
+import { AppThunkDispatch } from './mocks';
+import { Action } from '@reduxjs/toolkit';
 
 export function withHistory(component: JSX.Element, history?: MemoryHistory) {
   const memoryHistory = history ?? createMemoryHistory();
@@ -12,4 +20,27 @@ export function withHistory(component: JSX.Element, history?: MemoryHistory) {
       </HelmetProvider>
     </HistoryRouter>
   );
+}
+
+type ComponentWithMockStore = {
+  withStoreComponent: JSX.Element;
+  mockStore: MockStore;
+  mockAxiosAdapter: MockAdapter;
+}
+
+export function withStore(
+  component: JSX.Element,
+  initialState: Partial<RootState> = {},
+): ComponentWithMockStore {
+  const axios = createAPI();
+  const mockAxiosAdapter = new MockAdapter(axios);
+  const middleware = [thunk.withExtraArgument(axios)];
+  const mockStoreCreator = configureMockStore<RootState, Action<string>, AppThunkDispatch>(middleware);
+  const mockStore = mockStoreCreator(initialState);
+
+  return ({
+    withStoreComponent: <Provider store={mockStore}>{component}</Provider>,
+    mockStore,
+    mockAxiosAdapter,
+  });
 }

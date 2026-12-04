@@ -7,8 +7,8 @@ import react from '@vitejs/plugin-react';
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  base: '/',
-  // base: '/1307951-six-cities-3/',
+  // base: '/',
+  base: '/1307951-six-cities-3/',
   plugins: [react()],
   test: {
     globals: true,
